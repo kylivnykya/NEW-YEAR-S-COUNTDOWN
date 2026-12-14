@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Відлік до Нового року</title>
+
+    <!-- Шрифти Google: елегантний для заголовків і простий для тексту -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+
+    <!-- Підключення стилів -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Гірлянда: лампочки створюються в script.js -->
+    <div id="girlyanda" class="girlyanda"></div>
+
+    <!-- Контейнер для сніжинок: сніжинки теж створюються в script.js -->
+    <div id="snig" class="snig"></div>
+
+    <!-- Основний блок сторінки -->
+    <main class="golovna">
+        <p class="pidzagolovok">Новорічний відлік</p>
+        <h1 id="zagolovok">До <span class="akcent" id="rikNapys">2027</span> року залишилось</h1>
+
+        <!-- Таймер зворотного відліку -->
+        <div class="tajmer">
+            <div class="kartka">
+                <span id="dni" class="chyslo">00</span>
+                <span class="pidpys">днів</span>
+            </div>
+            <div class="kartka">
+                <span id="hodyny" class="chyslo">00</span>
+                <span class="pidpys">годин</span>
+            </div>
+            <div class="kartka">
+                <span id="hvylyny" class="chyslo">00</span>
+                <span class="pidpys">хвилин</span>
+            </div>
+            <div class="kartka">
+                <span id="sekundy" class="chyslo">00</span>
+                <span class="pidpys">секунд</span>
+            </div>
+        </div>
+
+        <p id="data" class="data"></p>
+
+        <!-- Кнопки керування анімацією -->
+        <div class="knopky">
+            <button id="knopkaGirlyanda">Вимкнути гірлянду</button>
+            <button id="knopkaSnig">Вимкнути сніг</button>
+            <button id="knopkaTema">Тема: Золото</button>
+            <button id="knopkaSvyato" class="holovna-knopka">✨ Святкувати</button>
+        </div>
+    </main>
+
+    <!-- Анімоване привітання (спочатку приховане) -->
+    <div id="pryvitannya" class="pryvitannya">
+        <div class="pryvitannya-vmist">
+            <p class="pryvitannya-mala">Вітаємо!</p>
+            <h2>З Новим <span id="pryvitannyaRik">2027</span> роком!</h2>
+            <p>Нехай новий рік принесе мир, тепло і здійснення мрій.</p>
+            <button id="knopkaZakryty">Закрити</button>
+        </div>
+    </div>
+
+    <!-- Підключення JavaScript у кінці сторінки, коли всі елементи вже створені -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+/* ===== Змінні кольорів (їх змінює JavaScript при зміні теми) ===== */
+:root {
+    --akcent: #d4af37;          /* основний колір акцентів */
+    --akcent-svitlyj: #f5d77a;  /* світліший відтінок */
+    --fon: #0b0d17;             /* колір фону */
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Montserrat', Arial, sans-serif;
+    color: #eae6da;
+    background: radial-gradient(ellipse at top, #1a1f35 0%, var(--fon) 60%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ===== Гірлянда ===== */
+.girlyanda {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    display: flex;
+    justify-content: space-around;
+    z-index: 2;
+}
+
+/* Провід гірлянди */
+.girlyanda::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #2b2f3f;
+}
+
+.lampochka {
+    position: relative;
+    width: 12px;
+    height: 20px;
+    margin-top: 10px;
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    background: var(--kolir);
+    box-shadow: 0 0 12px 3px var(--kolir);
+    animation: myhannya 1.6s ease-in-out infinite;  /* лампочка мерехтить */
+}
+
+/* Цоколь лампочки */
+.lampochka::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 3px;
+    width: 6px;
+    height: 6px;
+    background: #444a5c;
+    border-radius: 2px;
+}
+
+@keyframes myhannya {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.25; box-shadow: none; }
+}
+
+/* Гірлянда вимкнена: лампочки сірі й не мерехтять */
+.girlyanda.vymknena .lampochka {
+    animation: none;
+    background: #3a3f50;
+    box-shadow: none;
+}
+
+/* ===== Сніг ===== */
+.snig {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;   /* сніг не заважає натискати кнопки */
+    overflow: hidden;
+    z-index: 1;
+}
+
+.snizhynka {
+    position: absolute;
+    top: -20px;
+    color: #ffffff;
+    animation-name: padinnya;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+@keyframes padinnya {
+    0%   { transform: translate(0, -20px); }
+    50%  { transform: translate(30px, 50vh); }
+    100% { transform: translate(-10px, 105vh); }
+}
+
+/* ===== Основний блок ===== */
+.golovna {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    padding: 100px 20px 40px;
+}
+
+.pidzagolovok {
+    margin: 0 0 10px;
+    font-size: 13px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--akcent);
+}
+
+h1 {
+    margin: 0 0 40px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(32px, 6vw, 64px);
+}
+
+.akcent {
+    font-style: italic;
+    color: var(--akcent-svitlyj);
+    text-shadow: 0 0 25px var(--akcent);
+}
+
+/* ===== Таймер ===== */
+.tajmer {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.kartka {
+    width: 130px;
+    padding: 22px 10px;
+    border: 1px solid var(--akcent);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.03);
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(255, 255, 255, 0.03);
+}
+
+.chyslo {
+    display: block;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 54px;
+    color: var(--akcent-svitlyj);
+}
+
+.pidpys {
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #9a96a8;
+}
+
+.data {
+    margin: 28px 0 36px;
+    font-weight: 300;
+    color: #9a96a8;
+}
+
+/* ===== Кнопки ===== */
+.knopky {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+button {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 12px 22px;
+    color: var(--akcent-svitlyj);
+    background: transparent;
+    border: 1px solid var(--akcent);
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+}
+
+button:hover {
+    background: var(--akcent);
+    color: var(--fon);
+}
+
+.holovna-knopka {
+    background: var(--akcent);
+    color: var(--fon);
+}
+
+/* ===== Привітання ===== */
+.pryvitannya {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    display: none;                     /* спочатку приховане */
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: rgba(5, 6, 12, 0.94);
+}
+
+.pryvitannya-vmist {
+    padding: 20px;
+    animation: poyava 1.2s ease-out;   /* плавна поява */
+}
+
+.pryvitannya h2 {
+    margin: 10px 0 20px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(38px, 8vw, 84px);
+    color: var(--akcent-svitlyj);
+    animation: syajvo 2s ease-in-out infinite;  /* текст пульсує світлом */
+}
+
+.pryvitannya-mala {
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--akcent);
+}
+
+@keyframes poyava {
+    from { opacity: 0; transform: scale(0.6); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes syajvo {
+    0%, 100% { text-shadow: 0 0 10px var(--akcent); }
+    50%      { text-shadow: 0 0 40px var(--akcent), 0 0 80px var(--akcent); }
+}
+
+/* ===== Телефон ===== */
+@media (max-width: 600px) {
+    .kartka {
+        width: 70px;
+        padding: 14px 4px;
+    }
+    .chyslo {
+        font-size: 30px;
+    }
+    .pidpys {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+    .tajmer {
+        gap: 8px;
+    }
+    button {
+        font-size: 13px;
+        padding: 10px 16px;
+    }
+}
